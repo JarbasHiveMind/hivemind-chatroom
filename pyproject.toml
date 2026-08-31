@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hivemind-chatroom"
+dynamic = ["version"]
+description = "Encrypted peer-to-peer chatroom and universal translator on HiveMind"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
+keywords = ["hivemind", "ovos", "chatroom", "intercom", "translation"]
+dependencies = [
+    "hivemind-bus-client>=1.0.15a1",
+    "ovos-bus-client>=2.8.3a1",
+    "ovos-utils>=0.7.0",
+    "pycryptodomex>=3.20.0",
+    "json_database>=0.7.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/JarbasHiveMind/hivemind-chatroom"
+
+[project.scripts]
+hivemind-chatroom-demo = "hivemind_chatroom.demo:main"
+
+[tool.setuptools]
+packages = ["hivemind_chatroom"]
+
+[tool.setuptools.dynamic]
+version = { attr = "hivemind_chatroom.version.__version__" }
