@@ -70,6 +70,9 @@ A member keeps these files in `$XDG_CONFIG_HOME/hivemind/` (by default
   the password to it. Protect this file.
 - `<name>.pem`: the private RSA key of the member.
 - `<name>_noise.key`: the private key of the connection to hivemind-core.
+- `<name>_noise_psks.json`: keys that the client library derives from the password. The
+  library can write this file from the second connection. Protect it as you protect the
+  password.
 
 The public key of a member comes from `<name>.pem`. It stays the same while that file
 exists.

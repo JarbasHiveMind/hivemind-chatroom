@@ -32,6 +32,9 @@ uv pip install --prerelease=allow ovos-translate-server ovos-translate-plugin-nl
 ovos-translate-server --tx-engine ovos-translate-plugin-nllb --port 9686
 ```
 
+The command allows prereleases because the stable release of ovos-translate-server does not
+start without a separate language detection plugin.
+
 Wait until the server listens. For the server options, see
 [Translate Server](https://openvoiceos.github.io/beta-technical-manual/translate-server/)
 in the OpenVoiceOS manual.
@@ -92,6 +95,7 @@ The program prints one heading before each line:
 Under a heading, each member that receives the line prints
 `[<member>/<language>] <sender> (from <language>): <text>`. The demo waits 6 seconds after
 each line. A translation that takes longer prints later, possibly under the next heading.
+The demo ends after the last line, so a slow translation of that line can be missing.
 
 ## When the translation fails
 

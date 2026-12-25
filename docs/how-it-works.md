@@ -59,10 +59,15 @@ its allowed list for them.
 
 A member accepts a line when its address is the public key of that member and the signature
 is good. The client library checks the signature against the keys in the trust store.
-`set_roster` puts the key of each member of the roster there. The library also accepts a
-signature of the hivemind-core that the member connects to. A member ignores a line with the
-address of another member. It drops a line with a missing or unknown signature and logs a
-warning. The sender gets no error in these cases.
+`set_roster` adds the key of each other member of the roster to it, but it does not replace a
+key that the store already holds for that name. See [The roster](chatnode.md#the-roster).
+The library also accepts a signature of the hivemind-core that the member connects to. A
+member ignores a line with the address of another member. It drops a line with a missing or
+unknown signature and logs a warning. The sender gets no error in these cases.
+
+A good signature proves that the holder of a trusted key signed the message. It does not
+prove the name of the sender. `on_message` gets the name from the `from` field, and a
+trusted member can write the name of another member there.
 
 If a member gets no line, check the roster of the sender and the roster of the receiver.
 
