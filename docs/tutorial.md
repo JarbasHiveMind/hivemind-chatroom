@@ -108,8 +108,9 @@ The demo keeps the identity of each member in `$XDG_CONFIG_HOME/hivemind/`. Thes
 hold the pinned keys of the mesh servers.
 
 hivemind-core pins the first Noise key that it sees for each access key. The hivetree probes
-and the `hivemind-client ping` command use the same access keys with different identities.
-If you used one of them on the same mesh, the mesh refuses the demo. Then
+use the access keys of the demo with different identities. The `hivemind-client ping` example
+of the Testing Mesh page also uses one of these keys, `sat-2a-key`. If you used a probe or
+that example on the same mesh, the mesh refuses the demo. Then
 [reset the mesh](https://jarbashivemind.github.io/HiveMind-community-docs/developers/testing-mesh/#reset-the-mesh)
 and delete the `client-config` directory.
 
