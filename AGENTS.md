@@ -18,7 +18,7 @@ with optional translation on the receiver. The server is hivemind-core.
 
 ## Commands
 
-The repository has no CI workflow files and no tests.
+The repository has no tests. The workflow `.github/workflows/docs.yml` runs `docs/check_examples.py` on each pull request and push to `dev`.
 
 Install for development:
 
